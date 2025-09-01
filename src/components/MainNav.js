@@ -27,9 +27,9 @@ export default function SimpleBottomNavigation() {
     if (value === 0) {
       history.push("/");
     } else if (value === 1) {
-      history.push("/movies");
+      history.push("/top-rated");
     } else if (value === 2) {
-      history.push("/series");
+      history.push("/upcoming");
     } else if (value === 3) {
       history.push("/search");
     }
@@ -46,17 +46,17 @@ export default function SimpleBottomNavigation() {
     >
       <BottomNavigationAction
         style={{ color: "white" }}
-        label="Trending"
+        label="Popular"
         icon={<WhatshotIcon />}
       />
       <BottomNavigationAction
         style={{ color: "white" }}
-        label="Movies"
+        label="Top Rated"
         icon={<MovieIcon />}
       />
       <BottomNavigationAction
         style={{ color: "white" }}
-        label="TV Series"
+        label="Upcoming"
         icon={<TvIcon />}
       />
       <BottomNavigationAction

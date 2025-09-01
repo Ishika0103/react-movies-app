@@ -81,7 +81,7 @@ const Search = () => {
           aria-label="disabled tabs example"
         >
           <Tab style={{ width: "50%" }} label="Search Movies" />
-          <Tab style={{ width: "50%" }} label="Search TV Series" />
+          {/* <Tab style={{ width: "50%" }} label="Search TV Series" /> */}
         </Tabs>
       </ThemeProvider>
       <div className="trending">
@@ -99,7 +99,7 @@ const Search = () => {
           ))}
         {searchText &&
           !content &&
-          (type ? <h2>No Series Found</h2> : <h2>No Movies Found</h2>)}
+          (type ? <h2>No Upcoming Movie Found</h2> : <h2>No Top Rated Found</h2>)}
       </div>
       {numOfPages > 1 && (
         <CustomPagination setPage={setPage} numOfPages={numOfPages} />

@@ -30,15 +30,15 @@ const Movies = () => {
 
   return (
     <div>
-      <span className="pageTitle">Discover Movies</span>
-      <Genres
+      <span className="pageTitle">Top Rated</span>
+      {/* <Genres
         type="movie"
         selectedGenres={selectedGenres}
         setSelectedGenres={setSelectedGenres}
         genres={genres}
         setGenres={setGenres}
         setPage={setPage}
-      />
+      /> */}
       <div className="trending">
         {content &&
           content.map((c) => (
