@@ -5,7 +5,7 @@ import CustomPagination from "../../components/Pagination/CustomPagination";
 import SingleContent from "../../components/SingleContent/SingleContent";
 import useGenre from "../../hooks/useGenre";
 
-const Series = () => {
+const Upcoming = () => {
   const [genres, setGenres] = useState([]);
   const [selectedGenres, setSelectedGenres] = useState([]);
   const [page, setPage] = useState(1);
@@ -13,7 +13,7 @@ const Series = () => {
   const [numOfPages, setNumOfPages] = useState();
   const genreforURL = useGenre(selectedGenres);
 
-  const fetchSeries = async () => {
+  const fetchUpcoming = async () => {
     const { data } = await axios.get(
       `https://api.themoviedb.org/3/discover/tv?api_key=${process.env.REACT_APP_API_KEY}&language=en-US&sort_by=popularity.desc&include_adult=false&include_video=false&page=${page}&with_genres=${genreforURL}`
     );
@@ -24,7 +24,7 @@ const Series = () => {
 
   useEffect(() => {
     window.scroll(0, 0);
-    fetchSeries();
+    fetchUpcoming();
     // eslint-disable-next-line
   }, [genreforURL, page]);
 
@@ -33,7 +33,7 @@ const Series = () => {
       <span className="pageTitle">Upcoming</span>
       {/* <Genres
         type="tv"
-        selectedGenres={selectedGenres}
+        selectedGenres={selectedGenres} 
         setSelectedGenres={setSelectedGenres}
         genres={genres}
         setGenres={setGenres}
@@ -60,4 +60,4 @@ const Series = () => {
   );
 };
 
-export default Series;
+export default Upcoming;
